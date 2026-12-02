@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ashutosh Kumar | AIML Developer Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080b14;
+    --surface: #111827;
+    --cyan: #00e5ff;
+    --purple: #a855f7;
+    --white: #f8fafc;
+    --muted: #9ca3af;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 15% 20%, #00e5ff16, transparent 28%),
+      radial-gradient(circle at 85% 65%, #a855f71c, transparent 30%);
+}
+
+.cursor-glow {
+    position: fixed;
+    width: 220px;
+    height: 220px;
+    background: #00e5ff12;
+    border-radius: 50%;
+    filter: blur(45px);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+}
+
+/* Navigation */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #080b14dd;
+    backdrop-filter: blur(15px);
+    z-index: 1000;
+    border-bottom: 1px solid #ffffff10;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--cyan);
+}
+
+.logo span {
+    color: white;
+}
+
+nav {
+    display: flex;
+    gap: 27px;
+}
+
+nav a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--cyan);
+}
+
+.menu {
+    display: none;
+    font-size: 26px;
+    background: none;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* Hero */
+
+.hero {
+    min-height: 100vh;
+    padding: 140px 10% 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-content {
+    max-width: 700px;
+    animation: enterLeft 1s ease;
+}
+
+.tag {
+    display: inline-block;
+    padding: 9px 17px;
+    border: 1px solid #00e5ff55;
+    border-radius: 30px;
+    color: var(--cyan);
+    background: #00e5ff0c;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.12;
+    margin-bottom: 18px;
+}
+
+.gradient {
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero h2 {
+    font-size: clamp(20px, 3vw, 30px);
+    margin-bottom: 20px;
+}
+
+.typing {
+    color: var(--cyan);
+}
+
+.hero p {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 9px;
+    background: linear-gradient(100deg, var(--cyan), #64b5ff);
+    color: #06101a;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #00e5ff66;
+}
+
+.btn-outline {
+    border: 1px solid var(--cyan);
+    background: transparent;
+    color: var(--cyan);
+}
+
+.profile-orbit {
+    width: 320px;
+    height: 320px;
+    min-width: 250px;
+    border-radius: 50%;
+    border: 2px solid #00e5ff88;
+    display: grid;
+    place-items: center;
+    position: relative;
+    box-shadow: 0 0 60px #00e5ff22, inset 0 0 50px #a855f722;
+    animation: float 4s ease-in-out infinite;
+}
+
+.profile-orbit::before {
+    content: "";
+    position: absolute;
+    inset: -17px;
+    border: 1px dashed #a855f799;
+    border-radius: 50%;
+    animation: rotate 15s linear infinite;
+}
+
+.profile-icon {
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 100px;
+    background: linear-gradient(145deg, #13283d, #281744);
+}
+
+/* General sections */
+
+section:not(.hero) {
+    padding: 95px 10%;
+}
+
+.section-heading {
+    text-align: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.section-heading span {
+    color: var(--cyan);
+}
+
+.section-subtitle {
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* About */
+
+.about-box {
+    max-width: 900px;
+    margin: auto;
+    padding: 35px;
+    background: #111827bb;
+    border: 1px solid #ffffff16;
+    border-radius: 18px;
+    line-height: 2;
+    color: var(--muted);
+    text-align: center;
+}
+
+.about-box strong {
+    color: var(--cyan);
+}
+
+/* Academic information */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.info-card {
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid #ffffff14;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.info-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-5px);
+}
+
+.info-card small {
+    color: var(--muted);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.info-card h3 {
+    color: var(--cyan);
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+/* Skills */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 18px;
+}
+
+.skill {
+    background: var(--surface);
+    border: 1px solid #ffffff15;
+    padding: 25px 12px;
+    border-radius: 14px;
+    text-align: center;
+    transition: .3s;
+}
+
+.skill:hover {
+    transform: translateY(-8px);
+    border-color: var(--purple);
+    box-shadow: 0 0 20px #a855f722;
+}
+
+.skill .emoji {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.skill h3 {
+    font-size: 16px;
+}
+
+/* Projects */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.project {
+    background: linear-gradient(145deg, #151f32, #0d1321);
+    padding: 28px;
+    border-radius: 17px;
+    border: 1px solid #ffffff16;
+    transition: .4s;
+    position: relative;
+    overflow: hidden;
+}
+
+.project:hover {
+    transform: translateY(-10px);
+    border-color: var(--cyan);
+    box-shadow: 0 12px 35px #00e5ff16;
+}
+
+.project-icon {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #00e5ff14;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.project h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.project p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+    min-height: 95px;
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--cyan);
+    font-weight: 600;
+    transition: .3s;
+}
+
+.project-link:hover {
+    letter-spacing: 1px;
+}
+
+/* Social links */
+
+.socials {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.socials a {
+    border: 1px solid #00e5ff55;
+    padding: 12px 20px;
+    border-radius: 9px;
+    color: var(--cyan);
+    transition: .3s;
+}
+
+.socials a:hover {
+    background: var(--cyan);
+    color: #07111b;
+}
+
+/* Contact */
+
+.contact-box {
+    max-width: 700px;
+    margin: auto;
+    padding: 35px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid #ffffff17;
+    border-radius: 18px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+.contact-box a {
+    color: var(--cyan);
+}
+
+footer {
+    text-align: center;
+    padding: 28px;
+    color: var(--muted);
+    border-top: 1px solid #ffffff15;
+}
+
+/* Animations */
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes enterLeft {
+    from { opacity: 0; transform: translateX(-60px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@media(max-width: 850px) {
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .hero p {
+        margin: auto;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .profile-orbit {
+        width: 260px;
+        height: 260px;
+    }
+
+    .profile-icon {
+        width: 185px;
+        height: 185px;
+    }
+}
+
+@media(max-width: 700px) {
+    header {
+        padding: 18px 6%;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #111827;
+        padding: 25px;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    section:not(.hero) {
+        padding: 75px 7%;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        font-size: 34px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+<div class="cursor-glow" id="glow"></div>
+
+<!-- NAVIGATION -->
+
+<header>
+    <a class="logo" href="#home">Ashutosh<span>.</span></a>
+
+    <button class="menu" onclick="toggleMenu()">☰</button>
+
+    <nav id="navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="tag">✦ Welcome to my portfolio</span>
+
+        <h1>
+            Hi, I'm<br>
+            <span class="gradient">Ashutosh Kumar</span>
+        </h1>
+
+        <h2>
+            I'm a <span class="typing" id="typing"></span>
+        </h2>
+
+        <p>
+            A B.Tech student specializing in Artificial Intelligence
+            and Machine Learning. I love programming, exploring
+            emerging technologies and creating projects that
+            solve real-world problems.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn">Explore My Work ↗</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+
+    </div>
+
+    <div class="profile-orbit">
+        <div class="profile-icon">🤖</div>
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about" class="reveal">
+
+    <h2 class="section-heading">About <span>Me</span></h2>
+
+    <p class="section-subtitle">Get to know me better</p>
+
+    <div class="about-box">
+        Hello! I'm <strong>Ashutosh Kumar</strong>, a B.Tech student
+        in the <strong>Artificial Intelligence and Machine Learning
+        (AIML)</strong> branch.
+
+        I am interested in software development, artificial
+        intelligence, machine learning and problem-solving.
+
+        I enjoy building practical projects and continuously
+        improving my technical knowledge. My goal is to grow
+        as an AI/ML developer and work on innovative technologies.
+    </div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education" class="reveal">
+
+    <h2 class="section-heading">My <span>Education</span></h2>
+
+    <p class="section-subtitle">Academic and student information</p>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <small>Full Name</small>
+            <h3>Ashutosh Kumar</h3>
+        </div>
+
+        <div class="info-card">
+            <small>Degree</small>
+            <h3>Bachelor of Technology (B.Tech)</h3>
+        </div>
+
+        <div class="info-card">
+            <small>Branch</small>
+            <h3>Artificial Intelligence & Machine Learning</h3>
+        </div>
+
+        <div class="info-card">
+            <small>AKTU Roll Number</small>
+            <h3>2504851530024</h3>
+        </div>
+
+        <div class="info-card">
+            <small>Section</small>
+            <h3>B.Tech S3</h3>
+        </div>
+
+        <div class="info-card">
+            <small>University</small>
+            <h3>Dr. A.P.J. Abdul Kalam Technical University (AKTU)</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills" class="reveal">
+
+    <h2 class="section-heading">My <span>Skills</span></h2>
+
+    <p class="section-subtitle">Technologies I work with and am learning</p>
+
+    <div class="skills-grid">
+
+        <div class="skill">
+            <div class="emoji">🐍</div>
+            <h3>Python</h3>
+        </div>
+
+        <div class="skill">
+            <div class="emoji">🌐</div>
+            <h3>HTML</h3>
+        </div>
+
+        <div class="skill">
+            <div class="emoji">🎨</div>
+            <h3>CSS</h3>
+        </div>
+
+        <div class="skill">
+            <div class="emoji">⚡</div>
+            <h3>JavaScript</h3>
+        </div>
+
+        <div class="skill">
+            <div class="emoji">🤖</div>
+            <h3>Artificial Intelligence</h3>
+        </div>
+
+        <div class="skill">
+            <div class="emoji">🧠</div>
+            <h3>Machine Learning</h3>
+        </div>
+
+        <div class="skill">
+            <div class="emoji">💻</div>
+            <h3>GitHub</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects" class="reveal">
+
+    <h2 class="section-heading">My <span>Projects</span></h2>
+
+    <p class="section-subtitle">
+        Some of the projects I have created
+    </p>
+
+    <div class="projects-grid">
+
+        <div class="project">
+            <div class="project-icon">🤖</div>
+            <h3>College AI Chatbot</h3>
+            <p>
+                A college chatbot designed to assist students
+                by answering common college-related questions
+                and providing useful information.
+            </p>
+            <a class="project-link"
+               href="https://shivanshjain855-svg.github.io/chat-bot/"
+               target="_blank" rel="noopener noreferrer">
+               Live Demo ↗
+            </a>
+        </div>
+
+        <div class="project">
+            <div class="project-icon">🧮</div>
+            <h3>Calculator</h3>
+            <p>
+                A web-based calculator with an interactive
+                interface for performing basic mathematical
+                calculations.
+            </p>
+            <a class="project-link"
+               href="https://shivanshjain855-svg.github.io/calculator.html/"
+               target="_blank" rel="noopener noreferrer">
+               Live Demo ↗
+            </a>
+        </div>
+
+        <div class="project">
+            <div class="project-icon">📝</div>
+            <h3>To-Do List</h3>
+            <p>
+                A task management application that helps users
+                organize daily activities, manage tasks and
+                improve productivity.
+            </p>
+            <a class="project-link"
+               href="https://shivanshjain855-svg.github.io/a-todo-list/"
+               target="_blank" rel="noopener noreferrer">
+               Live Demo ↗
+            </a>
+        </div>
+
+        <div class="project">
+            <div class="project-icon">🪪</div>
+            <h3>College ID Card</h3>
+            <p>
+                A digital college ID card webpage created
+                using web development technologies with
+                a simple and clean design.
+            </p>
+            <a class="project-link"
+               href="https://shivanshjain855-svg.github.io/ID-card/"
+               target="_blank" rel="noopener noreferrer">
+               Live Demo ↗
+            </a>
+        </div>
+
+        <div class="project">
+            <div class="project-icon">✊</div>
+            <h3>Rock Paper Scissors</h3>
+            <p>
+                An interactive browser game where users
+                play Rock, Paper and Scissors against
+                the computer.
+            </p>
+            <a class="project-link"
+               href="https://shivanshjain855-svg.github.io/rock.html/"
+               target="_blank" rel="noopener noreferrer">
+               Live Demo ↗
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SOCIAL PROFILES -->
+
+<section class="reveal">
+
+    <h2 class="section-heading">My <span>Profiles</span></h2>
+
+    <p class="section-subtitle">
+        Connect with me on professional platforms
+    </p>
+
+    <div class="socials">
+
+        <a href="https://github.com/shivanshjain855-svg"
+           target="_blank" rel="noopener noreferrer">
+           GitHub ↗
+        </a>
+
+        <a href="https://www.linkedin.com/in/ashutosh-kumar-333219365?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+           target="_blank" rel="noopener noreferrer">
+           LinkedIn ↗
+        </a>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="reveal">
+
+    <h2 class="section-heading">Contact <span>Me</span></h2>
+
+    <p class="section-subtitle">
+        Let's connect and build something amazing!
+    </p>
+
+    <div class="contact-box">
+
+        <h2>Let's Work Together 🚀</h2>
+
+        <p>
+            📧 Email:
+            <a href="mailto:shivanshjain855@gmail.com">
+                shivanshjain855@gmail.com
+            </a>
+        </p>
+
+        <p>
+            📱 Phone:
+            <a href="tel:9140410340">
+                +91 9140410340
+            </a>
+        </p>
+
+        <p>
+            💻 GitHub:
+            <a href="https://github.com/shivanshjain855-svg"
+               target="_blank" rel="noopener noreferrer">
+                View My GitHub
+            </a>
+        </p>
+
+        <p>
+            🔗 LinkedIn:
+            <a href="https://www.linkedin.com/in/ashutosh-kumar-333219365?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+               target="_blank" rel="noopener noreferrer">
+                View My LinkedIn
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Ashutosh Kumar | AI & ML Student</p>
+    <p style="margin-top:10px">
+        Designed with 💙 and Code
+    </p>
+</footer>
+
+<script>
+
+// Typing animation
+
+const words = [
+    "AI/ML Student",
+    "Web Developer",
+    "Python Programmer",
+    "Tech Enthusiast"
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+    const current = words[wordIndex];
+    const typing = document.getElementById("typing");
+
+    typing.textContent = current.substring(0, charIndex);
+
+    if (!deleting && charIndex < current.length) {
+        charIndex++;
+        setTimeout(typeEffect, 100);
+    }
+    else if (deleting && charIndex > 0) {
+        charIndex--;
+        setTimeout(typeEffect, 50);
+    }
+    else {
+        deleting = !deleting;
+
+        if (!deleting) {
+            wordIndex = (wordIndex + 1) % words.length;
+        }
+
+        setTimeout(typeEffect, 800);
+    }
+}
+
+typeEffect();
+
+
+// Mobile navigation
+
+function toggleMenu() {
+    document.getElementById("navigation").classList.toggle("open");
+}
+
+document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navigation").classList.remove("open");
+    });
+});
+
+
+// Scroll reveal animation
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+
+// Mouse glow effect
+
+const glow = document.getElementById("glow");
+
+document.addEventListener("mousemove", event => {
+    glow.style.left = event.clientX + "px";
+    glow.style.top = event.clientY + "px";
+});
+
+</script>
+
+</body>
+</html>
